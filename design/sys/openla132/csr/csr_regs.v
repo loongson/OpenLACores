@@ -2173,7 +2173,7 @@ begin
         merrera_r <= merrera_in;
     end
     else if(csr94_wen) begin
-        merrera_r <= ctrl_wrmask&ctrl_wrdata | ~ctrl_wrmask&ctrl_wrdata;
+        merrera_r <= ctrl_wrmask&ctrl_wrdata | ~ctrl_wrmask&merrera_r;
     end
 end
 // End csr94: Merrera
