@@ -1558,7 +1558,7 @@ assign memld_st_dald  =  mem_dald_req;
 //------------------------------------------------------------//
 assign sc_fail  =  ctrl_userdef_supexc && !ifc_last_exok;
 
-assign llbit_clr       =  mem_is_sc_valid & mem_sc_ok & sc_fail;
+assign llbit_clr       =  mem_is_sc_valid & noex_lsok_go;
 assign llbit_wen       =  mem_is_ll_valid & noex_lsok_go;
 assign ertn_clr_llbit  =  ertn_write&&!ctrl_llbit_keep&&!(debug_mode);
 always @ ( posedge clk_g )
